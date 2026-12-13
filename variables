@@ -1,4 +1,4 @@
 PADAVAN_REPO=https://github.com/nilabsent/padavan-ng
 PADAVAN_BRANCH=master
 PADAVAN_COMMIT=HEAD
-PADAVAN_TOOLCHAIN_URL=https://github.com/nilabsent/padavan-ng-builder/releases/download/release-2026.06.08_17.14.58/toolchain_uClibc-ng-1.0.58.tar.xz
+PADAVAN_TOOLCHAIN_URL=https://github.com/nilabsent/padavan-ng-builder/releases/download/release-2026.12.13_17.46.24/toolchain_uClibc-ng-1.0.60.tar.xz

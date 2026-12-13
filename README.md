@@ -17,6 +17,6 @@
 
 Актуальные конфигурации поддерживаемых маршрутизаторов перечислены здесь: [templates](https://github.com/nilabsent/padavan-ng/tree/master/trunk/configs/templates)
 
-В конфигурациях, на сколько позволяет размер флеш-памяти и аппаратные возможности маршрутизатора, по умолчанию содержатся: samba (smb2), minidlna, transmission, tor, ftp-сервер, sftp-сервер, ssh (dropbear, openssh), Openssl (1.0, 1.1, 3.0, 3.5 в зависимости от доступной памяти), Openvpn, DNSCrypt, DNS-over-TLS (stubby), DNS-over-HTTPS (https_dns_proxy), Wireguard либо AmneziaWG-1.5, Zapret, Zapret2
+В конфигурациях, на сколько позволяет размер флеш-памяти и аппаратные возможности маршрутизатора, по умолчанию содержатся: samba (smb2), minidlna, transmission, tor, ftp-сервер, sftp-сервер, ssh (dropbear, openssh), Openssl (1.0, 1.1, 3.5 в зависимости от конфигурации), Openvpn, DNSCrypt, DNS-over-TLS (stubby), DNS-over-HTTPS (https_dns_proxy), Wireguard либо AmneziaWG-3.1 (выборочная маршрутизация через списки ipset и домены в dnsmasq), Zapret, Zapret2
 
 При наличии USB имеется поддержка некоторых модемов и следующих файловых систем: exfat, fat32, ntfs, ext2, ext3, ext4 (при форматировании надо удалять поддержку metadata_csum по причине старого ядра linux 3.4)
