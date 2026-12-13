@@ -27,6 +27,8 @@ jobs:
             zlib1g-dev libsqlite3-dev gcc-multilib \
             curl dos2unix unzip wget locales xxd libltdl-dev \
             libgmp3-dev libmpfr-dev libarchive-tools libblkid-dev
+        sudo apt remove -y clang-tidy* ||:
+
         sudo locale-gen --no-purge en_US.UTF-8 ru_RU.UTF-8
         export LANG="en_US.UTF-8"
         export LC_ALL="en_US.UTF-8"
