@@ -69,19 +69,24 @@ jobs:
             echo "::group::Build $(basename "$cfg" .config)"
             echo "Waiting for the last 589 lines of logs (~10-20 minutes per config)..."
 
+            sed -i 's|\r$||g' padavan-ng/trunk/.config
+            . <(grep -hE '^\s*CONFIG_(VENDOR|FIRMWARE_PRODUCT_ID)=' padavan-ng/trunk/.config)
+
             pushd padavan-ng/trunk
+            (
+                TEMP_LOG=$(mktemp)
+                ./clear_tree.sh >/dev/null 2>&1
 
-            sed -i 's|\r$||g' .config
-            . <(grep -hE '^\s*CONFIG_(VENDOR|FIRMWARE_PRODUCT_ID)=' .config)
+                # in workflow unable distclean uclibc-ng 1.0.60, bug ?
+                libc_dir=$(make -sC libc print-SRC_NAME)
+                [ -d "libc/$libc_dir" ] && rm -rf "libc/$libc_dir"
 
-            TEMP_LOG=$(mktemp)
-            ./clear_tree.sh >/dev/null 2>&1
-            ./build_firmware.sh > "$TEMP_LOG" 2>&1
+                ./build_firmware.sh > "$TEMP_LOG" 2>&1
 
-            echo "Showing last 589 lines:"
-            tail -n 589 "$TEMP_LOG"
-            rm -f "$TEMP_LOG"
-
+                echo "Showing last 589 lines:"
+                tail -n 589 "$TEMP_LOG"
+                rm -f "$TEMP_LOG"
+            )
             popd
 
             FW_FILE_NAME="$(find padavan-ng/trunk/images -type f -regextype posix-extended -iregex ".*\.(trx|bin)$" \
