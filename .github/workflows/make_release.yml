@@ -90,11 +90,6 @@ jobs:
             (
                 TEMP_LOG=$(mktemp)
                 ./clear_tree.sh >/dev/null 2>&1
-
-                # in workflow unable distclean uclibc-ng 1.0.60, bug ?
-                libc_dir=$(make -sC libc print-SRC_NAME)
-                [ -d "libc/$libc_dir" ] && rm -rf "libc/$libc_dir"
-
                 ./build_firmware.sh > "$TEMP_LOG" 2>&1
 
                 echo "Showing last 589 lines:"
